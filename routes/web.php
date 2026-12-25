@@ -13,11 +13,13 @@ Route::get('dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// Customers
-Route::resource('customers', CustomerController::class);
+Route::middleware(['auth', 'verified'])->group(function () {
+    // Customers
+    Route::resource('customers', CustomerController::class);
 
-// Orders
-Route::resource('orders', OrderController::class);
+    // Orders
+    Route::resource('orders', OrderController::class);
+});
 
 
 require __DIR__.'/settings.php';
