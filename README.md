@@ -10,7 +10,7 @@ The goal was to turn the design into a real, working, responsive front end backe
   - monthly sales chart and statistics line chart (ApexCharts)
   - customer demographics
   - recent orders table
-- **Customers**: paginated list and a create form with validation (name, unique email, phone)
+- **Customers** (logged-in users only): paginated list and a create form with validation (name, unique email, phone)
 - **Authentication** (login, register, email verification, password reset)
 - **Settings** pages for profile, password and appearance (light / dark mode)
 - Poppins font, self-hosted
@@ -56,3 +56,19 @@ Or start both with `composer run dev`. Then open http://localhost:8000.
 ## Author
 
 **Md. Abdul Aziz Samrat** — [GitHub](https://github.com/xSAMRATx) · [LinkedIn](https://www.linkedin.com/in/md-abdul-aziz-samrat-797738206/)
+
+## Tests
+
+```bash
+php artisan test
+```
+
+Feature tests cover authentication, settings, the dashboard and customers
+(guest redirect, paginated list, create form, store, validation).
+
+## CI
+
+CI is prepared in `docs/github-actions/` — see that folder's README to
+activate it. Note: the older `.github/workflows/` files target the
+`main`/`develop` branches, while this repo's default branch is `master`,
+so they never run; the prepared workflow targets `master`.

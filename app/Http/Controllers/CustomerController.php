@@ -22,13 +22,13 @@ class CustomerController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required',
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
             'email' => 'required|email|unique:customers',
-            'phone' => 'nullable',
+            'phone' => 'nullable|string|max:30',
         ]);
 
-        Customer::create($request->all());
+        Customer::create($validated);
 
         return redirect()->route('customers.index');
     }
